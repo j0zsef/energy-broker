@@ -9,3 +9,4 @@ export { fetchEnergyUsage, useEnergyUsage } from './lib/hooks/connections/useEne
 export * from './lib/hooks/energy-providers/fetchEnergyProviderOAuthUrl';
 export * from './lib/hooks/energy-providers/useEnergyConnections';
 export * from './lib/hooks/energy-providers/useEnergyProviders';
+export * from './lib/hooks/market-rates/useMarketRate';

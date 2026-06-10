@@ -1,0 +1,37 @@
+{
+  "name": "energy-market-client",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/services/energy-market-client/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/services/energy-market-client",
+        "main": "libs/services/energy-market-client/src/index.ts",
+        "tsConfig": "libs/services/energy-market-client/tsconfig.lib.json",
+        "bundle": false,
+        "esbuildOptions": {
+          "outExtension": { ".js": ".js" }
+        }
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/services/energy-market-client",
+        "command": "tsc -p tsconfig.lib.json --noEmit"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/energy-market-client"],
+      "options": {
+        "jestConfig": "libs/services/energy-market-client/jest.config.ts"
+      }
+    }
+  },
+  "implicitDependencies": ["shared"]
+}

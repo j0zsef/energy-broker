@@ -1,0 +1,25 @@
+// ── Market rate zip lookup form ────────────────────
+
+.market-rate-zip-form {
+  max-width: 28rem;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.market-rate-zip-form__heading {
+  font-weight: 700;
+  font-size: 1.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.market-rate-zip-form__subheading {
+  color: var(--bs-secondary-color);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.market-rate-zip-form__row {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}

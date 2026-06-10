@@ -9,12 +9,28 @@ const connections = async (fastify: FastifyInstance) => {
 
         const authRecords = await prismaClient.energyProviderConnection.findMany({
           include: {
-            energyProvider: true,
+            energyProvider: {
+              include: {
+                energyProviderLocations: {
+                  orderBy: { id: 'asc' },
+                  take: 1,
+                },
+              },
+            },
           },
           where: { userId },
         });
 
-        return reply.status(200).send(authRecords);
+        const result = authRecords.map((record) => {
+          const { energyProviderLocations, ...energyProvider } = record.energyProvider;
+          return {
+            ...record,
+            energyProvider,
+            primaryZip: energyProviderLocations[0]?.zip ?? null,
+          };
+        });
+
+        return reply.status(200).send(result);
       }
       catch (error) {
         fastify.log.error(error);

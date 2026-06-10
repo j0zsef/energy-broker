@@ -22,8 +22,9 @@ export interface EnergyProviderConnection {
 }
 
 export interface EnergyProviderConnectionResponse extends EnergyProviderConnection {
-  energyProvider: EnergyProvider
   createdAt: Date
+  energyProvider: EnergyProvider
+  primaryZip: string | null
 }
 
 export interface OAuthProviderConfig {

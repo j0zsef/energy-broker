@@ -1,5 +1,5 @@
 import { TimePeriod, useEnergyDashboard } from '../shared/use-energy-dashboard';
-import { useCarbonOrders, useEnergyConnections } from '@energy-broker/api-client';
+import { useCarbonOrders, useEnergyConnections, useMarketRate } from '@energy-broker/api-client';
 import { Alert } from 'react-bootstrap';
 import { CarbonNudge } from './carbon-nudge';
 import { CostTrendChart } from '../shared/cost-trend-chart';
@@ -8,6 +8,8 @@ import { EnergyOverviewHero } from './energy-overview-hero';
 import { EnergyProviderCards } from './energy-provider-cards';
 import { EnergyProviderContext } from './energy-provider-context';
 import { EnergyTimePeriodTabs } from '../shared/energy-time-period-tabs';
+import { MarketRateData } from '@energy-broker/shared';
+import { MarketRateNudge } from '../market-rates/market-rate-nudge';
 import { PageSpinner } from '../shared/page-spinner';
 import { useAllEnergyConnectionsMeterEntries } from './use-all-energy-connections-meter-entries';
 import { useState } from 'react';
@@ -23,6 +25,12 @@ export function EnergyOverview() {
   const { data: connections = [], isLoading: connectionsLoading } = useEnergyConnections();
   const { data: carbonSummary } = useCarbonOrders();
   const activeConnections = connections.filter(c => new Date(c.expiresAt) > new Date());
+  const firstConnection = activeConnections[0] ?? null;
+  const firstConnectionType = firstConnection?.energyProvider.type === 'gas' ? 'gas' : 'electrical';
+  const { data: marketRate } = useMarketRate(
+    firstConnection?.primaryZip ?? null,
+    firstConnectionType,
+  );
 
   // 2. Meter entries across all active connections
   const { meterEntries, meterMetadata, summariesLoading, usagePointsLoading } = useAllEnergyConnectionsMeterEntries(
@@ -54,6 +62,8 @@ export function EnergyOverview() {
     return <PageSpinner label="Loading energy data..." />;
   }
 
+  const showMarketRateNudge = firstConnection !== null && marketRate?.available === true;
+
   return (
     <div>
       <EnergyProviderContext connections={activeConnections} />
@@ -69,6 +79,13 @@ export function EnergyOverview() {
         carbonSummary={carbonSummary}
         emissionsMtCo2={dashboardStats.emissionsMtCo2}
       />
+      {showMarketRateNudge && (
+        <MarketRateNudge
+          connection={firstConnection}
+          dashboardStats={dashboardStats}
+          marketRate={marketRate as MarketRateData}
+        />
+      )}
     </div>
   );
 }

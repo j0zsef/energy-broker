@@ -9,6 +9,7 @@ import { fastifyEnv } from '@fastify/env';
 import fastifySession from '@fastify/session';
 import { fileURLToPath } from 'node:url';
 import helmet from '@fastify/helmet';
+import marketRateCache from './plugins/market-rate-cache.js';
 import sensible from '@fastify/sensible';
 import sessionAuth from './plugins/session-auth.js';
 
@@ -56,6 +57,7 @@ export async function app(fastify: FastifyInstance) {
   });
 
   fastify.register(sessionAuth);
+  fastify.register(marketRateCache);
 
   fastify.register(autoload, {
     dir: join(__dirname, 'routes'),

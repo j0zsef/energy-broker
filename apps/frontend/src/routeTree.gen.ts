@@ -13,6 +13,7 @@
 import { Route as rootRoute } from './routes/__root'
 import { Route as AuthenticatedImport } from './routes/_authenticated'
 import { Route as IndexImport } from './routes/index'
+import { Route as MarketRatesIndexImport } from './routes/market-rates/index'
 import { Route as EnergyProvidersIndexImport } from './routes/energy-providers/index'
 import { Route as ConnectionsIndexImport } from './routes/connections/index'
 import { Route as CarbonCreditsIndexImport } from './routes/carbon-credits/index'
@@ -33,6 +34,12 @@ const AuthenticatedRoute = AuthenticatedImport.update({
 const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const MarketRatesIndexRoute = MarketRatesIndexImport.update({
+  id: '/market-rates/',
+  path: '/market-rates/',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -172,6 +179,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnergyProvidersIndexImport
       parentRoute: typeof rootRoute
     }
+    '/market-rates/': {
+      id: '/market-rates/'
+      path: '/market-rates'
+      fullPath: '/market-rates'
+      preLoaderRoute: typeof MarketRatesIndexImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -189,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/carbon-credits': typeof CarbonCreditsIndexRoute
   '/connections': typeof ConnectionsIndexRoute
   '/energy-providers': typeof EnergyProvidersIndexRoute
+  '/market-rates': typeof MarketRatesIndexRoute
 }
 
 export interface FileRoutesByTo {
@@ -203,6 +218,7 @@ export interface FileRoutesByTo {
   '/carbon-credits': typeof CarbonCreditsIndexRoute
   '/connections': typeof ConnectionsIndexRoute
   '/energy-providers': typeof EnergyProvidersIndexRoute
+  '/market-rates': typeof MarketRatesIndexRoute
 }
 
 export interface FileRoutesById {
@@ -218,6 +234,7 @@ export interface FileRoutesById {
   '/carbon-credits/': typeof CarbonCreditsIndexRoute
   '/connections/': typeof ConnectionsIndexRoute
   '/energy-providers/': typeof EnergyProvidersIndexRoute
+  '/market-rates/': typeof MarketRatesIndexRoute
 }
 
 export interface FileRouteTypes {
@@ -234,6 +251,7 @@ export interface FileRouteTypes {
     | '/carbon-credits'
     | '/connections'
     | '/energy-providers'
+    | '/market-rates'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -247,6 +265,7 @@ export interface FileRouteTypes {
     | '/carbon-credits'
     | '/connections'
     | '/energy-providers'
+    | '/market-rates'
   id:
     | '__root__'
     | '/'
@@ -260,6 +279,7 @@ export interface FileRouteTypes {
     | '/carbon-credits/'
     | '/connections/'
     | '/energy-providers/'
+    | '/market-rates/'
   fileRoutesById: FileRoutesById
 }
 
@@ -275,6 +295,7 @@ export interface RootRouteChildren {
   CarbonCreditsIndexRoute: typeof CarbonCreditsIndexRoute
   ConnectionsIndexRoute: typeof ConnectionsIndexRoute
   EnergyProvidersIndexRoute: typeof EnergyProvidersIndexRoute
+  MarketRatesIndexRoute: typeof MarketRatesIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -289,6 +310,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarbonCreditsIndexRoute: CarbonCreditsIndexRoute,
   ConnectionsIndexRoute: ConnectionsIndexRoute,
   EnergyProvidersIndexRoute: EnergyProvidersIndexRoute,
+  MarketRatesIndexRoute: MarketRatesIndexRoute,
 }
 
 export const routeTree = rootRoute
@@ -311,7 +333,8 @@ export const routeTree = rootRoute
         "/connections/add",
         "/carbon-credits/",
         "/connections/",
-        "/energy-providers/"
+        "/energy-providers/",
+        "/market-rates/"
       ]
     },
     "/": {
@@ -346,6 +369,9 @@ export const routeTree = rootRoute
     },
     "/energy-providers/": {
       "filePath": "energy-providers/index.tsx"
+    },
+    "/market-rates/": {
+      "filePath": "market-rates/index.tsx"
     }
   }
 }

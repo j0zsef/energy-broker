@@ -11,6 +11,7 @@ const NAV_ITEMS: { exact: boolean, label: string, to: string }[] = [
   { exact: false, label: 'Energy Connections', to: '/connections' },
   { exact: false, label: 'Energy Providers', to: '/energy-providers' },
   { exact: false, label: 'Carbon Credits', to: '/carbon-credits' },
+  { exact: false, label: 'Market Rates', to: '/market-rates' },
 ];
 
 export const Navbar = ({ onNavigate }: NavbarProps) => {

@@ -70,7 +70,25 @@
       "Bash(grep -v \"^$\")",
       "Bash(grep -v \"^Warning\\\\|^$\\\\|NX\\\\|nx run\\\\|eslint\\\\|cache\\\\|Hint\\\\|pnpm\\\\| Done \\\\| prepare\\\\| prepare:\")",
       "Bash(grep -v \"^Warning\\\\|^$\\\\|NX\\\\|> nx\\\\|> eslint\\\\| prepare\")",
-      "Bash(echo \"exit: $?\")"
+      "Bash(echo \"exit: $?\")",
+      "Bash(bash:*)",
+      "Bash(~/.asdf/shims/pnpm --version)",
+      "Read(//Users/jnevin/.asdf/shims/**)",
+      "Read(//Users/jnevin/.asdf/**)",
+      "Bash(grep -r '\"lint\"' /Users/jnevin/Projects/energy-broker/libs/services/*/project.json)",
+      "Bash(asdf install:*)",
+      "Bash(asdf local:*)",
+      "Bash(export PATH=\"/Users/jnevin/.asdf/shims:$PATH\")",
+      "Bash(asdf shell:*)",
+      "Bash(ASDF_NODEJS_VERSION=24.10.0 pnpm nx run energy-market-client:test)",
+      "Bash(asdf plugin:*)",
+      "Bash(/Users/jnevin/.asdf/installs/nodejs/24.10.0/bin/corepack enable:*)",
+      "Bash(/Users/jnevin/.asdf/installs/nodejs/24.10.0/bin/node /Users/jnevin/.asdf/installs/nodejs/24.10.0/lib/node_modules/corepack/dist/corepack.js pnpm --version)",
+      "Bash(export PATH=\"/Users/jnevin/.asdf/installs/nodejs/24.10.0/bin:$PATH\")",
+      "Bash(export PATH=\"$HOME/.asdf/shims:$HOME/.asdf/bin:$PATH\")",
+      "Bash(ASDF_NODEJS_VERSION=24.10.0 /Users/jnevin/.asdf/shims/pnpm nx:*)",
+      "Bash(/Users/jnevin/.asdf/installs/nodejs/24.10.0/bin/pnpm nx:*)",
+      "Bash(git -C /Users/jnevin/Projects/energy-broker diff --name-only HEAD)"
     ]
   }
 }

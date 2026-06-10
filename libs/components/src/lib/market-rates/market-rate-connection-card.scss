@@ -1,0 +1,51 @@
+// ── Market rate per-connection card ──────────────
+
+.market-rate-connection-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  background: var(--bs-body-bg);
+}
+
+.market-rate-connection-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.market-rate-connection-card__name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.market-rate-connection-card__meta {
+  font-size: 0.78rem;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.75rem;
+}
+
+.market-rate-connection-card__rates {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.market-rate-connection-card__rate-label {
+  font-size: 0.7rem;
+  color: var(--bs-secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.market-rate-connection-card__rate-value {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.market-rate-connection-card__unavailable {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+  font-style: italic;
+}
